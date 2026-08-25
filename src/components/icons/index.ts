@@ -12,6 +12,7 @@ export * from './chat';
 export * from './chevron-right';
 export * from './child-care';
 export * from './content-copy';
+export * from './fullscreen';
 export * from './home';
 export * from './lock';
 export * from './lock-open-right';
