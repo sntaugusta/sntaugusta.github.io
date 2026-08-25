@@ -3,4 +3,5 @@ export enum Pathname {
   Split = '/split/',
   Kids = '/kids/',
   StreamMessage = '/stream-message/',
+  PrayerNames = '/prayer-names/',
 }

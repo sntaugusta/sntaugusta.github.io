@@ -16,6 +16,7 @@ export const Header = () => {
         <S.HeaderMenu>
           <S.HeaderLink href={Pathname.Split}>Split</S.HeaderLink>
           <S.HeaderLink href={Pathname.Kids}>Kids</S.HeaderLink>
+          <S.HeaderLink href={Pathname.PrayerNames}>Prayer Names</S.HeaderLink>
           <S.HeaderLink href={Pathname.StreamMessage}>Stream Message</S.HeaderLink>
         </S.HeaderMenu>
       </S.HeaderWrapper>
