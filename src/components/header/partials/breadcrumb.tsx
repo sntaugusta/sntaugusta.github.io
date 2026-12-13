@@ -14,6 +14,7 @@ export const Breadcrumb = () => {
       [Pathname.Kids]: ['Projeção', 'Kids'],
       [Pathname.PrayerNames]: ['Projeção', 'Prayer Names'],
       [Pathname.StreamMessage]: ['Live', 'Stream Message'],
+      [Pathname.SplitVideo]: ['Projeção', 'Split Video'],
     };
     return pages[pathname as Pathname] ?? pages[Pathname.Home];
   }, [pathname]);
