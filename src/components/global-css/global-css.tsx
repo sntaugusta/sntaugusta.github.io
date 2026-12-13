@@ -13,6 +13,13 @@ export const GlobalsStyle = () => (
           url('/fonts/ZalandoSansExpanded-Regular.ttf') format('truetype');
       }
       @font-face {
+        font-family: 'Svetze';
+        font-weight: normal;
+        src:
+          local('Svetze'),
+          url('/fonts/Svetze.otf') format('opentype');
+      }
+      @font-face {
         font-family: 'Zalando Sans Expanded';
         font-weight: bold;
         src:

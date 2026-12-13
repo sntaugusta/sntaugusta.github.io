@@ -18,7 +18,7 @@ export const Input: FC<IInput> = (props) => {
     return <input type={type} />;
   }
   if (type === 'date') {
-    return <input type={type} />;
+    return <TextInput {...propsToElement} />;
   }
   if (type === 'datetime-local') {
     return <input type={type} />;

@@ -19,4 +19,5 @@ export * from './lock';
 export * from './lock-open-right';
 export * from './logo-sara';
 export * from './upload';
+export * from './video-frame-copy';
 export * from './view-column';

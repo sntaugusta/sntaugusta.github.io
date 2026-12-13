@@ -15,6 +15,7 @@ export interface IInput extends InputHTMLAttributes<HTMLInputElement> {
   shape?: 'circle' | 'square';
   after?: ReactNode;
   before?: ReactNode;
+  mask?: string;
   onUpload?: (config: IInputChanged) => void;
   onChanged?: (config: IInputChanged) => void;
 }

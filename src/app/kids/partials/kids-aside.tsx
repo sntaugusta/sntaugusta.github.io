@@ -4,7 +4,6 @@ import { Input } from '@/components/input';
 import { useSplitScreenContext } from '@/components/screen-slice/partials/screen-slice.context';
 import { IInput, IInputChanged } from '@/types/components/input';
 import { ScreenSliceInit, ScreenSliceKeys } from '@/types/components/screen-slice';
-import { maskfy } from 'maskfy';
 import { FC, InputEvent, useState } from 'react';
 
 export const KidsAside: FC<{ onChanged: IInput['onChanged'] }> = ({ onChanged }) => {
@@ -19,6 +18,7 @@ export const KidsAside: FC<{ onChanged: IInput['onChanged'] }> = ({ onChanged })
     team: '',
     mother: '',
     father: '',
+    fontSize: 120,
   });
 
   const backgroundCenter = new Image();
@@ -39,10 +39,6 @@ export const KidsAside: FC<{ onChanged: IInput['onChanged'] }> = ({ onChanged })
 
   const handleInputInformation = (e: InputEvent<HTMLInputElement>) => {
     const { value, name } = e.currentTarget;
-    if (name === 'date') {
-      const valueMask = maskfy(value, { mask: '99/99/9999' });
-      return setStateInformation((prev) => ({ ...prev, [name]: valueMask }));
-    }
     setStateInformation((prev) => ({ ...prev, [name]: value }));
   };
 
@@ -84,7 +80,7 @@ export const KidsAside: FC<{ onChanged: IInput['onChanged'] }> = ({ onChanged })
             return y + lineHeight;
           };
 
-          ctx.font = '148px Miss Smarty Pants';
+          ctx.font = `${stateInformation.fontSize}px Miss Smarty Pants`;
           ctx.fillStyle = '#446977';
           ctx.textBaseline = 'top';
           ctx.textAlign = 'center';
@@ -116,8 +112,8 @@ export const KidsAside: FC<{ onChanged: IInput['onChanged'] }> = ({ onChanged })
           canvas.width = width;
           canvas.height = height;
           const widthThumb = 465;
-          // const marginTop = 150;
-          const marginTop = 230;
+          const marginTop = 220;
+          const heightFix = 150;
           const halfWidth = width / 2;
           const marginAside = (halfWidth - widthThumb) / 2;
           const marginAsideRight = marginAside + halfWidth;
@@ -125,13 +121,13 @@ export const KidsAside: FC<{ onChanged: IInput['onChanged'] }> = ({ onChanged })
           ctx.drawImage(
             uploadImage,
             0,
-            0,
+            -10,
             uploadImage.width,
             uploadImage.height,
             marginAside,
             marginTop,
             widthThumb,
-            widthThumb - 170
+            widthThumb - heightFix
           );
           ctx.drawImage(
             uploadImage,
@@ -142,10 +138,9 @@ export const KidsAside: FC<{ onChanged: IInput['onChanged'] }> = ({ onChanged })
             marginAsideRight,
             marginTop,
             widthThumb,
-            widthThumb - 170
+            widthThumb - heightFix
           );
 
-          // ctx.drawImage(backgroundLeft, 0, 0, backgroundLeft.width, backgroundLeft.height);
           ctx.drawImage(
             backgroundLeft,
             0,
@@ -157,17 +152,6 @@ export const KidsAside: FC<{ onChanged: IInput['onChanged'] }> = ({ onChanged })
             backgroundLeft.width,
             height
           );
-          // ctx.drawImage(
-          //   backgroundRight,
-          //   0,
-          //   0,
-          //   backgroundRight.width,
-          //   backgroundRight.height,
-          //   halfWidth,
-          //   0,
-          //   backgroundRight.width,
-          //   backgroundRight.height
-          // );
           ctx.drawImage(
             backgroundRight,
             0,
@@ -202,8 +186,19 @@ export const KidsAside: FC<{ onChanged: IInput['onChanged'] }> = ({ onChanged })
         onInput={handleInputInformation}
       />
       <Input
+        label="Tamanho da Fonte"
+        name="fontSize"
+        value={stateInformation.fontSize}
+        type="range"
+        step={4}
+        min={100}
+        max={180}
+        onInput={handleInputInformation}
+      />
+      <Input
         label="Data de nascimento"
         name="date"
+        mask="99/99/9999"
         placeholder={`Ex.: ${new Date(Date.now() - 1e10).toLocaleDateString('pt-br')}`}
         value={stateInformation.date}
         onInput={handleInputInformation}
